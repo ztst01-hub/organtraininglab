@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 장기 타입 진단 — 장기 운동 연구소</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #F7F3EE;
+  --dark: #1C1915;
+  --forest: #2A3D2E;
+  --forest-light: #3D5E42;
+  --gold: #B8973E;
+  --gold-light: #D4B068;
+  --muted: #7A7060;
+  --surface: #EDE8E0;
+  --white: #FDFAF7;
+  --accent: #C4703A;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ─── 레이아웃 ─── */
+.page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ─── 헤더 ─── */
+.header {
+  background: var(--dark);
+  padding: 16px 0;
+  margin-bottom: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header-logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+.header-logo span { color: var(--gold-light); }
+.header-step {
+  font-size: 12px;
+  color: rgba(253,250,247,.45);
+}
+
+/* ─── 인트로 ─── */
+.intro {
+  background: var(--dark);
+  padding: 56px 24px 48px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.intro-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.intro::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,151,62,.1);
+}
+.intro-badge {
+  display: inline-block;
+  border: 1px solid rgba(184,151,62,.4);
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: .14em;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.intro-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(26px, 6vw, 36px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.intro-title em { font-style: normal; color: var(--gold-light); }
+.intro-sub {
+  font-size: 14px;
+  color: rgba(253,250,247,.55);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+.intro-meta {
+  display: flex;
+  gap: 20px;
+}
+.intro-meta-item { text-align: center; }
+.intro-meta-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+.intro-meta-label { font-size: 11px; color: rgba(253,250,247,.4); }
+.btn-start {
+  display: inline-block;
+  background: #FAE100;
+  color: #1A1412;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 36px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all .2s;
+  margin-top: 28px;
+}
+.btn-start:hover { background: #E6CF00; transform: translateY(-2px); }
+
+/* ─── 진행 바 ─── */
+.progress-wrap {
+  margin: 32px 0 8px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.progress-bar {
+  height: 3px;
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--forest);
+  border-radius: 2px;
+  transition: width .4s ease;
+}
+
+/* ─── 질문 ─── */
+.question-wrap {
+  display: none;
+  animation: fadeUp .3s ease;
+}
+.question-wrap.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-num {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  display: block;
+}
+.question-text {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 28px;
+  color: var(--dark);
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  background: var(--white);
+  border: 1.5px solid var(--surface);
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all .18s;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.option:hover {
+  border-color: var(--forest);
+  background: rgba(42,61,46,.03);
+  transform: translateX(4px);
+}
+.option.selected {
+  border-color: var(--forest);
+  background: rgba(42,61,46,.06);
+}
+.option-icon { font-size: 20px; flex-shrink: 0; }
+.option-text { font-size: 14px; color: var(--dark); line-height: 1.5; font-weight: 400; }
+.option-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ─── 네비 ─── */
+.q-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+}
+.btn-prev {
+  background: none;
+  border: 1px solid var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all .2s;
+}
+.btn-prev:hover { border-color: var(--dark); color: var(--dark); }
+.btn-next {
+  background: var(--forest);
+  color: white;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all .2s;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-next.enabled { opacity: 1; pointer-events: all; }
+.btn-next.enabled:hover { background: var(--forest-light); transform: translateY(-1px); }
+
+/* ─── 결과 ─── */
+.result-wrap { display: none; }
+.result-wrap.active { display: block; animation: fadeUp .4s ease; }
+
+.result-header {
+  background: var(--dark);
+  padding: 48px 24px 40px;
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.result-header-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.result-header::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: -60px;
+  transform: translateX(-50%);
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,151,62,.08);
+}
+.result-label {
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+  display: block;
+}
+.result-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.result-title em { font-style: normal; color: var(--gold-light); }
+.result-sub { font-size: 14px; color: rgba(253,250,247,.5); }
+
+/* 타입 카드 */
+.result-types { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+.result-type {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 20px 22px;
+  border: 1px solid rgba(0,0,0,.05);
+  display: grid;
+  grid-template-columns: 48px 1fr 60px;
+  gap: 14px;
+  align-items: center;
+}
+.result-type.rank1 {
+  border-color: rgba(42,61,46,.2);
+  background: #EAF3DE;
+}
+.result-type-icon { font-size: 28px; text-align: center; }
+.result-type-name {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 3px;
+}
+.result-type-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.result-type-score-wrap { text-align: right; }
+.result-type-score {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--forest);
+}
+.result-type-score-label { font-size: 10px; color: var(--muted); }
+.rank-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--forest);
+  color: white;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* 결과 설명 */
+.result-insight {
+  background: var(--dark);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.result-insight-label { font-size: 11px; letter-spacing: .1em; color: var(--gold-light); margin-bottom: 10px; text-transform: uppercase; }
+.result-insight-text {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.result-insight-sub { font-size: 13px; color: rgba(253,250,247,.5); line-height: 1.7; }
+
+/* 결과 CTA */
+.result-cta {
+  background: var(--forest);
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.result-cta-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.result-cta-sub { font-size: 13px; color: rgba(253,250,247,.55); margin-bottom: 24px; line-height: 1.7; }
+.btn-kakao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FAE100;
+  color: #1A1412;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 32px;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all .2s;
+  width: 100%;
+  justify-content: center;
+}
+.btn-kakao:hover { background: #E6CF00; }
+.result-cta-note { font-size: 11px; color: rgba(253,250,247,.3); margin-top: 12px; }
+
+.btn-retry {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 12px;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  font-family: 'Noto Sans KR', sans-serif;
+  width: 100%;
+}
+
+/* ─── 공유 섹션 ─── */
+.share-section {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(0,0,0,.05);
+  text-align: center;
+}
+.share-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+.share-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.share-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.share-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--surface);
+  background: var(--cream);
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  color: var(--dark);
+  font-weight: 500;
+  transition: all .18s;
+}
+.share-btn:hover { transform: translateY(-2px); border-color: var(--forest); }
+.share-btn-icon { font-size: 22px; }
+.share-btn.share-kakao { background: #FEF01B; border-color: #E6CF00; color: #1A1412; }
+.share-btn.share-kakao:hover { background: #E6CF00; }
+.share-btn.share-copy:hover { background: #E6F1FB; border-color: #3B8BD4; color: #185FA5; }
+.share-btn.share-image:hover { background: #EAF3DE; border-color: #639922; color: #3B6D11; }
+
+/* ─── 반응형 ─── */
+@media (max-width: 480px) {
+  .intro { padding: 48px 24px 40px; }
+  .result-type { grid-template-columns: 40px 1fr 50px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <a class="header-logo" href="index.html">장기 운동 <span>연구소</span></a>
+    <span class="header-step" id="header-step">장기 타입 진단</span>
+  </div>
+</div>
+
+<!-- ─── 인트로 ─── -->
+<div id="intro-screen">
+  <div class="intro">
+    <div class="intro-content">
+      <span class="intro-badge">장기 운동 연구소 · 타입 진단</span>
+      <h1 class="intro-title">나는 어떤<br>장기가 <em>약할까?</em></h1>
+      <p class="intro-sub">8가지 질문으로 지금 내 몸에서<br>가장 지쳐있는 장기를 찾아드립니다.</p>
+      <div class="intro-meta">
+        <div class="intro-meta-item">
+          <div class="intro-meta-num">8</div>
+          <div class="intro-meta-label">질문</div>
+        </div>
+        <div class="intro-meta-item">
+          <div class="intro-meta-num">2분</div>
+          <div class="intro-meta-label">소요 시간</div>
+        </div>
+        <div class="intro-meta-item">
+          <div class="intro-meta-num">5가지</div>
+          <div class="intro-meta-label">장기 타입</div>
+        </div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">진단 시작하기 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 퀴즈 ─── -->
+<div id="quiz-screen" style="display:none;">
+  <div class="page">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progress-text">1 / 8</span>
+        <span id="progress-pct">12%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:12%"></div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-wrap active" id="q1">
+      <span class="question-num">질문 01</span>
+      <p class="question-text">아침에 일어날 때<br>어떤 느낌인가요?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 1, '간')">
+          <span class="option-icon">😪</span>
+          <div><div class="option-text">몸이 무겁고 피곤해요</div><div class="option-sub">일어나기가 너무 힘들어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 1, '신장')">
+          <span class="option-icon">😣</span>
+          <div><div class="option-text">허리 아래와 종아리가 뻐근해요</div><div class="option-sub">하체가 묵직하게 무거워요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 1, '위')">
+          <span class="option-icon">😰</span>
+          <div><div class="option-text">속이 더부룩하고 무거워요</div><div class="option-sub">소화가 안 된 것 같아요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 1, '폐')">
+          <span class="option-icon">😮‍💨</span>
+          <div><div class="option-text">숨이 답답하고 가슴이 무거워요</div><div class="option-sub">깊게 숨쉬기가 어려워요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 1, '심장')">
+          <span class="option-icon">😵</span>
+          <div><div class="option-text">두근거리거나 불안한 느낌이에요</div><div class="option-sub">마음이 안 가라앉아요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <span></span>
+        <button class="btn-next" id="next1" onclick="nextQ(1)">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-wrap" id="q2">
+      <span class="question-num">질문 02</span>
+      <p class="question-text">운동할 때 가장<br>답답한 점이 뭔가요?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 2, '간')">
+          <span class="option-icon">🍑</span>
+          <div><div class="option-text">엉덩이 운동해도 둔근 자극이 안 와요</div><div class="option-sub">아무리 해도 엉덩이가 안 올라가요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 2, '신장')">
+          <span class="option-icon">🦵</span>
+          <div><div class="option-text">하체 교정을 받아도 금방 원상복구돼요</div><div class="option-sub">종아리가 계속 두꺼운 채로예요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 2, '위')">
+          <span class="option-icon">💪</span>
+          <div><div class="option-text">코어 운동해도 복근 자극이 없어요</div><div class="option-sub">필라테스해도 배에 힘이 안 들어가요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 2, '폐')">
+          <span class="option-icon">🫁</span>
+          <div><div class="option-text">운동 중 숨이 너무 빨리 차요</div><div class="option-sub">조금만 움직여도 헉헉거려요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 2, '심장')">
+          <span class="option-icon">🔄</span>
+          <div><div class="option-text">운동 후 회복이 너무 느려요</div><div class="option-sub">다음날까지 피곤이 안 풀려요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ(2)">← 이전</button>
+        <button class="btn-next" id="next2" onclick="nextQ(2)">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-wrap" id="q3">
+      <span class="question-num">질문 03</span>
+      <p class="question-text">평소 몸에서<br>가장 자주 느끼는 불편함은?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 3, '간')">
+          <span class="option-icon">👁️</span>
+          <div><div class="option-text">눈이 자주 피로하고 뻑뻑해요</div><div class="option-sub">오후가 되면 눈이 침침해요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 3, '신장')">
+          <span class="option-icon">💧</span>
+          <div><div class="option-text">물을 마셔도 자주 붓고 몸이 무거워요</div><div class="option-sub">아침에 얼굴이나 손이 부어있어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 3, '위')">
+          <span class="option-icon">🫃</span>
+          <div><div class="option-text">조금만 먹어도 배가 더부룩해요</div><div class="option-sub">가스가 자주 차거나 소화가 느려요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 3, '폐')">
+          <span class="option-icon">🌵</span>
+          <div><div class="option-text">피부가 건조하고 트러블이 잦아요</div><div class="option-sub">목도 자주 건조하고 기침이 나요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 3, '심장')">
+          <span class="option-icon">💆</span>
+          <div><div class="option-text">승모근이 항상 돌처럼 뭉쳐있어요</div><div class="option-sub">마사지받아도 금방 다시 뭉쳐요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ(3)">← 이전</button>
+        <button class="btn-next" id="next3" onclick="nextQ(3)">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-wrap" id="q4">
+      <span class="question-num">질문 04</span>
+      <p class="question-text">식사와 관련해서<br>해당되는 것은?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 4, '간')">
+          <span class="option-icon">🍺</span>
+          <div><div class="option-text">기름지거나 자극적인 음식 먹으면 유독 힘들어요</div><div class="option-sub">다음날 몸이 더 무거워요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 4, '신장')">
+          <span class="option-icon">🧂</span>
+          <div><div class="option-text">짠 음식을 먹으면 더 잘 붓고 피곤해요</div><div class="option-sub">나트륨에 민감한 것 같아요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 4, '위')">
+          <span class="option-icon">🍞</span>
+          <div><div class="option-text">밀가루나 찬 음식 먹으면 속이 불편해요</div><div class="option-sub">배가 아프거나 더부룩해져요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 4, '폐')">
+          <span class="option-icon">🌶️</span>
+          <div><div class="option-text">맵거나 자극적인 음식 후 기침이 나요</div><div class="option-sub">목이나 기관지가 예민하게 반응해요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 4, '심장')">
+          <span class="option-icon">☕</span>
+          <div><div class="option-text">커피 마시면 두근거림이나 불안이 심해져요</div><div class="option-sub">카페인에 예민하게 반응해요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ(4)">← 이전</button>
+        <button class="btn-next" id="next4" onclick="nextQ(4)">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-wrap" id="q5">
+      <span class="question-num">질문 05</span>
+      <p class="question-text">지금 내 체형에서<br>가장 신경 쓰이는 부분은?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 5, '간')">
+          <span class="option-icon">😞</span>
+          <div><div class="option-text">엉덩이가 처지고 허벅지 외측이 두꺼워요</div><div class="option-sub">하체 살이 안 빠져요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 5, '신장')">
+          <span class="option-icon">🦶</span>
+          <div><div class="option-text">종아리가 휘거나 유독 굵어요</div><div class="option-sub">다리 라인이 안 바뀌어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 5, '위')">
+          <span class="option-icon">😤</span>
+          <div><div class="option-text">팔다리는 가는데 배만 나와요</div><div class="option-sub">아무리 해도 뱃살이 안 빠져요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 5, '폐')">
+          <span class="option-icon">🙍</span>
+          <div><div class="option-text">어깨가 말리고 등이 굽어요</div><div class="option-sub">자세 교정을 받아도 금방 돌아와요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 5, '심장')">
+          <span class="option-icon">😬</span>
+          <div><div class="option-text">목이 앞으로 빠지고 어깨가 올라가있어요</div><div class="option-sub">항상 긴장된 자세예요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ(5)">← 이전</button>
+        <button class="btn-next" id="next5" onclick="nextQ(5)">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-wrap" id="q6">
+      <span class="question-num">질문 06</span>
+      <p class="question-text">컨디션이 안 좋을 때<br>주로 나타나는 증상은?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 6, '간')">
+          <span class="option-icon">😤</span>
+          <div><div class="option-text">옆구리가 결리거나 답답해요</div><div class="option-sub">피부가 칙칙해지고 화가 잘 나요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 6, '신장')">
+          <span class="option-icon">🥶</span>
+          <div><div class="option-text">손발이 차갑고 귀에서 소리가 나요</div><div class="option-sub">겨울에 유독 몸이 힘들어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 6, '위')">
+          <span class="option-icon">😴</span>
+          <div><div class="option-text">식후에 너무 졸리고 몸이 처져요</div><div class="option-sub">밥 먹고 나면 아무것도 하기 싫어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 6, '폐')">
+          <span class="option-icon">🤧</span>
+          <div><div class="option-text">콧물이나 기침이 자주 생겨요</div><div class="option-sub">호흡기 관련 증상이 잦아요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 6, '심장')">
+          <span class="option-icon">😰</span>
+          <div><div class="option-text">얼굴이 붉어지거나 열감이 올라와요</div><div class="option-sub">불안하고 잠들기 어려워요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ(6)">← 이전</button>
+        <button class="btn-next" id="next6" onclick="nextQ(6)">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-wrap" id="q7">
+      <span class="question-num">질문 07</span>
+      <p class="question-text">지금까지 가장 오래,<br>가장 많이 해본 관리는?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 7, '간')">
+          <span class="option-icon">🏋️</span>
+          <div><div class="option-text">PT · 웨이트 트레이닝</div><div class="option-sub">열심히 했는데 체형이 안 바뀌었어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 7, '신장')">
+          <span class="option-icon">🦴</span>
+          <div><div class="option-text">체형 교정 · 카이로프랙틱</div><div class="option-sub">교정받아도 금방 돌아왔어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 7, '위')">
+          <span class="option-icon">🧘</span>
+          <div><div class="option-text">필라테스 · 요가</div><div class="option-sub">코어가 잘 안 잡히고 효과가 약했어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 7, '폐')">
+          <span class="option-icon">🏃</span>
+          <div><div class="option-text">유산소 운동 · 달리기</div><div class="option-sub">숨이 너무 차서 오래 못 했어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 7, '심장')">
+          <span class="option-icon">💆</span>
+          <div><div class="option-text">마사지 · 스트레칭</div><div class="option-sub">받고 나면 좋은데 며칠 후 다시 뭉쳐요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ(7)">← 이전</button>
+        <button class="btn-next" id="next7" onclick="nextQ(7)">다음 →</button>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-wrap" id="q8">
+      <span class="question-num">질문 08</span>
+      <p class="question-text">지금 가장 간절하게<br>바라는 변화는?</p>
+      <div class="options">
+        <button class="option" onclick="selectOption(this, 8, '간')">
+          <span class="option-icon">✨</span>
+          <div><div class="option-text">엉덩이가 올라가고 하체 라인이 달라지면 좋겠어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 8, '신장')">
+          <span class="option-icon">🌊</span>
+          <div><div class="option-text">부기가 빠지고 다리가 가벼워지면 좋겠어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 8, '위')">
+          <span class="option-icon">🔥</span>
+          <div><div class="option-text">뱃살이 빠지고 코어에 힘이 생기면 좋겠어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 8, '폐')">
+          <span class="option-icon">🕊️</span>
+          <div><div class="option-text">어깨가 펴지고 자세가 달라지면 좋겠어요</div></div>
+        </button>
+        <button class="option" onclick="selectOption(this, 8, '심장')">
+          <span class="option-icon">😌</span>
+          <div><div class="option-text">목·어깨 긴장이 풀리고 숙면이 되면 좋겠어요</div></div>
+        </button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-prev" onclick="prevQ(8)">← 이전</button>
+        <button class="btn-next" id="next8" onclick="showResult()">결과 보기 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 결과 ─── -->
+<div id="result-screen" style="display:none;">
+  <div class="result-header">
+    <div class="result-header-inner">
+      <span class="result-label">진단 완료</span>
+      <h2 class="result-title" id="result-title">내 주요 장기 타입은<br><em id="result-type-name">간 타입</em></h2>
+      <p class="result-sub" id="result-sub">지금 가장 지쳐있는 장기입니다</p>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="result-types" id="result-types"></div>
+    <div class="result-insight" id="result-insight"></div>
+
+    <div class="result-cta">
+      <div class="result-cta-title" id="result-cta-title">장기운동 설명서 받기</div>
+      <p class="result-cta-sub">카카오 채널 추가하시면<br>내 타입에 맞는 설명서를 바로 보내드려요.</p>
+      <button class="btn-kakao" onclick="openKakao()">💬 장기운동 설명서 바로받기</button>
+      <div class="result-cta-note">채널 추가 즉시 자동 발송 · 광고 없음 · 완전 무료</div>
+    </div>
+
+    <!-- 공유 섹션 -->
+    <div class="share-section">
+      <div class="share-title">친구한테도 알려주세요</div>
+      <div class="share-sub">내 결과를 공유하면 친구도 왜 안 됐는지 알 수 있어요</div>
+      <div class="share-btns">
+        <button class="share-btn share-kakao" onclick="shareKakao()">
+          <span class="share-btn-icon">💬</span>
+          <span>카톡 공유</span>
+        </button>
+        <button class="share-btn share-copy" onclick="copyLink()">
+          <span class="share-btn-icon">🔗</span>
+          <span id="copy-label">링크 복사</span>
+        </button>
+        <button class="share-btn share-image" onclick="downloadCard()">
+          <span class="share-btn-icon">📸</span>
+          <span>이미지 저장</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 결과 카드 (이미지 저장용) -->
+    <canvas id="result-canvas" style="display:none;"></canvas>
+
+    <button class="btn-retry" onclick="retryQuiz()">처음부터 다시 하기</button>
+  </div>
+</div>
+
+<script>
+const scores = { 간: 0, 신장: 0, 위: 0, 폐: 0, 심장: 0 };
+const answers = {};
+let currentQ = 1;
+const totalQ = 8;
+
+const typeInfo = {
+  간: {
+    icon: '🟤',
+    name: '간 타입',
+    muscle: '둔근 · 대퇴근',
+    symptom: '엉덩이가 처지고 하체 라인이 안 바뀌는',
+    insight: '간 기능이 떨어지면 에너지 대사가 줄어들면서 둔근이 제대로 활성화되지 않아요. 아무리 엉덩이 운동을 해도 자극이 안 오는 이유가 여기 있습니다.',
+    action: '간을 살리는 것부터 시작하면 둔근 자극이 처음으로 오기 시작합니다.'
+  },
+  신장: {
+    icon: '🔵',
+    name: '신장 타입',
+    muscle: '하퇴근 · 종아리',
+    symptom: '종아리가 굵고 하체 부기가 잘 빠지지 않는',
+    insight: '신장 기능이 떨어지면 수분과 노폐물 조절이 안 되면서 하체 근막이 굳어요. 교정을 받아도 금방 돌아오는 이유가 신장에 있습니다.',
+    action: '신장을 살리는 것부터 시작하면 하체가 가벼워지고 라인이 달라지기 시작합니다.'
+  },
+  위: {
+    icon: '🟡',
+    name: '위·비장 타입',
+    muscle: '복근 · 코어',
+    symptom: '뱃살이 안 빠지고 코어 자극이 안 오는',
+    insight: '위장이 긴장되면 복강 내압이 불균형해지면서 코어 근육이 억제돼요. 필라테스를 해도 배에 힘이 안 들어오는 이유가 여기 있습니다.',
+    action: '위장을 살리는 것부터 시작하면 코어에 처음으로 힘이 들어오기 시작합니다.'
+  },
+  폐: {
+    icon: '🩶',
+    name: '폐 타입',
+    muscle: '광배근 · 어깨 안정근',
+    symptom: '어깨가 말리고 자세 교정 효과가 지속되지 않는',
+    insight: '폐 기능이 떨어지면 호흡 패턴이 얕아지면서 흉곽이 긴장돼요. 어깨와 등 근육이 약해지는 이유가 호흡에 있습니다.',
+    action: '폐를 살리는 것부터 시작하면 어깨가 자연스럽게 열리고 자세가 지속됩니다.'
+  },
+  심장: {
+    icon: '🔴',
+    name: '심장 타입',
+    muscle: '소흉근 · 승모근',
+    symptom: '승모근이 항상 뭉치고 긴장이 풀리지 않는',
+    insight: '자율신경 불균형이 생기면 교감신경이 과활성화되면서 승모근이 만성적으로 긴장돼요. 마사지를 받아도 며칠 후 다시 뭉치는 이유가 여기 있습니다.',
+    action: '심장과 자율신경을 안정시키는 것부터 시작하면 승모근 긴장의 근본이 풀리기 시작합니다.'
+  }
+};
+
+function startQuiz() {
+  document.getElementById('intro-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  document.getElementById('header-step').textContent = '1 / 8';
+}
+
+function selectOption(btn, qNum, type) {
+  const options = btn.closest('.options').querySelectorAll('.option');
+  options.forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  if (answers[qNum]) {
+    scores[answers[qNum]]--;
+  }
+  answers[qNum] = type;
+  scores[type]++;
+
+  document.getElementById('next' + qNum).classList.add('enabled');
+}
+
+function nextQ(current) {
+  if (!answers[current]) return;
+  document.getElementById('q' + current).classList.remove('active');
+  currentQ = current + 1;
+  document.getElementById('q' + currentQ).classList.add('active');
+  updateProgress(currentQ);
+}
+
+function prevQ(current) {
+  document.getElementById('q' + current).classList.remove('active');
+  currentQ = current - 1;
+  document.getElementById('q' + currentQ).classList.add('active');
+  updateProgress(currentQ);
+}
+
+function updateProgress(q) {
+  const pct = Math.round((q / totalQ) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = q + ' / ' + totalQ;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('header-step').textContent = q + ' / ' + totalQ;
+}
+
+function showResult() {
+  if (!answers[8]) return;
+
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'block';
+  document.getElementById('header-step').textContent = '진단 완료';
+  window.scrollTo(0, 0);
+
+  const sorted = Object.entries(scores)
+    .sort((a, b) => b[1] - a[1])
+    .filter(([,v]) => v > 0);
+
+  const top = sorted[0][0];
+  const info = typeInfo[top];
+
+  document.getElementById('result-type-name').textContent = info.name;
+  document.getElementById('result-sub').textContent = '지금 가장 지쳐있는 장기입니다';
+
+  const typesEl = document.getElementById('result-types');
+  typesEl.innerHTML = '';
+  sorted.slice(0, 3).forEach(([type, score], i) => {
+    const t = typeInfo[type];
+    const pct = Math.round((score / totalQ) * 100);
+    typesEl.innerHTML += `
+      <div class="result-type ${i === 0 ? 'rank1' : ''}">
+        <div class="result-type-icon">${t.icon}</div>
+        <div>
+          ${i === 0 ? '<span class="rank-badge">주요 타입</span>' : ''}
+          <div class="result-type-name">${t.name}</div>
+          <div class="result-type-desc">${t.muscle} 영향</div>
+        </div>
+        <div class="result-type-score-wrap">
+          <div class="result-type-score">${score}</div>
+          <div class="result-type-score-label">/ ${totalQ}점</div>
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('result-insight').innerHTML = `
+    <div class="result-insight-label">왜 안 됐는지</div>
+    <div class="result-insight-text">${info.symptom} 분들,<br>${info.insight}</div>
+    <div class="result-insight-sub">${info.action}</div>`;
+
+  document.getElementById('result-cta-title').innerHTML = '장기운동 설명서 받기';
+}
+
+function retryQuiz() {
+  Object.keys(scores).forEach(k => scores[k] = 0);
+  Object.keys(answers).forEach(k => delete answers[k]);
+  currentQ = 1;
+
+  document.querySelectorAll('.question-wrap').forEach(q => q.classList.remove('active'));
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.btn-next').forEach(b => b.classList.remove('enabled'));
+  document.getElementById('q1').classList.add('active');
+
+  updateProgress(1);
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function shareKakao() {
+  const top = getSortedTypes()[0];
+  const info = typeInfo[top];
+  const quizUrl = window.location.href.split('?')[0];
+  const msg = `나는 ${info.name}이래!\n${info.symptom} 이유가 장기에 있었대.\n너도 해봐 👇\n${quizUrl}`;
+
+  const ua = navigator.userAgent.toLowerCase();
+  if (/kakaotalk/.test(ua) || /android|iphone|ipad/.test(ua)) {
+    const kakaoUrl = `kakaotalk://msg/send?msg=${encodeURIComponent(msg)}`;
+    window.location.href = kakaoUrl;
+    setTimeout(() => {
+      if (navigator.share) {
+        navigator.share({ title: '내 장기 타입 진단 결과', text: msg, url: quizUrl });
+      } else {
+        navigator.clipboard.writeText(msg).then(() => alert('공유 문구가 복사됐어요!\n카카오톡에 붙여넣기 해주세요 😊'));
+      }
+    }, 1000);
+  } else {
+    navigator.clipboard.writeText(msg).then(() => {
+      alert('공유 문구가 복사됐어요!\n카카오톡에 붙여넣기 해주세요 😊');
+    }).catch(() => {
+      if (navigator.share) {
+        navigator.share({ title: '내 장기 타입 진단 결과', text: msg, url: quizUrl });
+      }
+    });
+  }
+}
+
+function copyLink() {
+  const quizUrl = window.location.href.split('?')[0];
+  const top = getSortedTypes()[0];
+  const info = typeInfo[top];
+  const shareText = `나는 ${info.name}이래! 너도 해봐 → ${quizUrl}`;
+
+  navigator.clipboard.writeText(shareText).then(() => {
+    const label = document.getElementById('copy-label');
+    label.textContent = '복사됐어요!';
+    setTimeout(() => { label.textContent = '링크 복사'; }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = shareText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const label = document.getElementById('copy-label');
+    label.textContent = '복사됐어요!';
+    setTimeout(() => { label.textContent = '링크 복사'; }, 2000);
+  });
+}
+
+function downloadCard() {
+  const top = getSortedTypes()[0];
+  const info = typeInfo[top];
+  const canvas = document.getElementById('result-canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = 800;
+  canvas.height = 800;
+
+  ctx.fillStyle = '#1C1915';
+  ctx.fillRect(0, 0, 800, 800);
+
+  ctx.fillStyle = '#2A3D2E';
+  ctx.beginPath();
+  ctx.arc(700, 100, 280, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(184,151,62,0.08)';
+  ctx.beginPath();
+  ctx.arc(700, 100, 200, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = '14px sans-serif';
+  ctx.fillStyle = '#D4B068';
+  ctx.letterSpacing = '3px';
+  ctx.fillText('장기 운동 연구소 · 타입 진단', 60, 80);
+
+  ctx.font = 'bold 100px sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(info.icon, 54, 220);
+
+  ctx.font = '900 52px Noto Serif KR, serif';
+  ctx.fillStyle = '#D4B068';
+  ctx.fillText('나는', 60, 310);
+
+  ctx.font = '900 64px Noto Serif KR, serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(info.name, 60, 385);
+
+  ctx.font = '400 26px Noto Sans KR, sans-serif';
+  ctx.fillStyle = 'rgba(253,250,247,0.55)';
+  ctx.fillText('지금 가장 지쳐있는 장기', 60, 440);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  roundRect(ctx, 40, 480, 720, 200, 20);
+  ctx.fill();
+
+  const lines = wrapText(ctx, info.insight, 680, '22px');
+  ctx.font = '400 22px Noto Sans KR, sans-serif';
+  ctx.fillStyle = 'rgba(253,250,247,0.7)';
+  lines.forEach((line, i) => {
+    ctx.fillText(line, 70, 530 + i * 36);
+  });
+
+  ctx.fillStyle = '#FAE100';
+  roundRect(ctx, 40, 710, 720, 56, 8);
+  ctx.fill();
+
+  ctx.font = 'bold 22px Noto Sans KR, sans-serif';
+  ctx.fillStyle = '#1A1412';
+  ctx.textAlign = 'center';
+  ctx.fillText('나도 내 장기 타입 알아보기 →  jangki-quiz.html', 400, 745);
+  ctx.textAlign = 'left';
+
+  const link = document.createElement('a');
+  link.download = `장기타입_${info.name}_결과.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, maxWidth, font) {
+  ctx.font = font + ' Noto Sans KR, sans-serif';
+  const words = text.split('');
+  const lines = [];
+  let current = '';
+  for (const ch of words) {
+    const test = current + ch;
+    if (ctx.measureText(test).width > maxWidth && current) {
+      lines.push(current);
+      current = ch;
+    } else {
+      current = test;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function getSortedTypes() {
+  return Object.entries(scores).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+}
+
+function openKakao() {
+  var ua = navigator.userAgent.toLowerCase();
+  var webUrl = 'http://pf.kakao.com/_uqexhX/chat';
+  if (/android/.test(ua)) {
+    window.location.href = 'intent://plusfriend/home/_uqexhX#Intent;scheme=kakaotalk;package=com.kakao.talk;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+  } else if (/iphone|ipad|ipod/.test(ua)) {
+    setTimeout(() => { window.location.href = webUrl; }, 1500);
+    window.location.href = 'kakaotalk://plusfriend/home/_uqexhX';
+  } else {
+    window.open(webUrl, '_blank');
+  }
+}
+</script>
+</body>
+</html>

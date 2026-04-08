@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장기 운동 연구소 — 장기와 근육을 함께 강화하는 곳</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F7F3EE;
+  --dark: #1C1915;
+  --forest: #2A3D2E;
+  --forest-light: #3D5E42;
+  --gold: #B8973E;
+  --gold-light: #D4B068;
+  --muted: #7A7060;
+  --surface: #EDE8E0;
+  --white: #FDFAF7;
+  --accent: #C4703A;
+}
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Noto Serif KR', serif; }
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: block;
+}
+.section-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+.section-sub {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 560px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 100px 0; }
+.section-sm { padding: 60px 0; }
+
+/* ─── 버튼 ─── */
+.btn {
+  display: inline-block;
+  padding: 16px 36px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer;
+  transition: all .2s;
+  text-decoration: none;
+  border: none;
+}
+/* 메인 CTA: 카카오 */
+.btn-kakao {
+  background: #FAE100;
+  color: #1A1412;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.btn-kakao:hover { background: #E6CF00; transform: translateY(-2px); }
+
+/* 다크 배경에서 쓰는 아웃라인 서브 버튼 */
+.btn-ghost {
+  background: transparent;
+  color: rgba(253,250,247,.65);
+  border: 1.5px solid rgba(255,255,255,.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.06); color: var(--white); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(28,25,21,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  padding: 16px 0;
+}
+.nav-inner { display: flex; justify-content: space-between; align-items: center; }
+.nav-logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold-light); }
+/* 네비 CTA도 카카오로 */
+.nav-cta {
+  background: #FAE100;
+  color: #1A1412;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s;
+}
+.nav-cta:hover { background: #E6CF00; }
+
+/* ─── HERO ─── */
+#hero {
+  background: var(--dark);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(42,61,46,.6) 0%, transparent 70%);
+}
+.hero-inner { position: relative; z-index: 1; padding: 120px 24px 100px; }
+.hero-badge {
+  display: inline-block;
+  border: 1px solid rgba(184,151,62,.5);
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: .16em;
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-bottom: 32px;
+}
+.hero-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(30px, 5.5vw, 58px);
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+.hero-title em { font-style: normal; color: var(--gold-light); display: block; }
+.hero-sub {
+  font-size: clamp(14px, 2vw, 17px);
+  color: rgba(253,250,247,.65);
+  line-height: 1.95;
+  margin-bottom: 48px;
+  max-width: 500px;
+}
+/* 히어로 CTA: 카카오 하나 + 퀴즈 서브 */
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+.hero-proof {
+  display: flex;
+  gap: 32px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.hero-proof-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+.hero-proof-label { font-size: 12px; color: rgba(253,250,247,.5); letter-spacing: .04em; }
+.hero-deco {
+  position: absolute;
+  right: -60px; top: 50%;
+  transform: translateY(-50%);
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,151,62,.12);
+  pointer-events: none;
+}
+.hero-deco::before {
+  content: '';
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,151,62,.08);
+}
+
+/* ─── 공감 ─── */
+#pain { background: var(--white); }
+.pain-intro { text-align: center; margin-bottom: 56px; }
+.care-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 52px;
+}
+.care-item {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 22px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.care-item::after {
+  content: '✓';
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 22px; height: 22px;
+  background: var(--forest);
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.care-emoji { font-size: 26px; margin-bottom: 10px; }
+.care-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.care-cost { font-size: 12px; color: var(--muted); }
+.pain-question {
+  background: var(--dark);
+  border-radius: 16px;
+  padding: 52px;
+  text-align: center;
+}
+.pain-question-text {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.pain-question-sub { font-size: 15px; color: rgba(253,250,247,.55); line-height: 1.8; }
+
+/* ─── 임팩트 ─── */
+#impact { background: var(--forest); padding: 80px 0; }
+.impact-inner { text-align: center; }
+.impact-pre { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: rgba(212,176,104,.7); margin-bottom: 24px; }
+.impact-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.35;
+}
+.impact-title em { font-style: normal; color: var(--gold-light); }
+.impact-sub { font-size: 15px; color: rgba(253,250,247,.55); line-height: 1.9; margin-top: 16px; }
+.impact-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: rgba(255,255,255,.06);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 40px;
+}
+.impact-item { background: rgba(42,61,46,.8); padding: 36px 28px; text-align: center; }
+.impact-organ { font-size: 11px; letter-spacing: .1em; color: var(--gold-light); margin-bottom: 10px; text-transform: uppercase; }
+.impact-cause {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.impact-effect { font-size: 13px; color: rgba(253,250,247,.5); line-height: 1.7; }
+
+/* ─── 원인 ─── */
+#cause { background: var(--cream); }
+.organ-link-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.organ-link-list { display: flex; flex-direction: column; gap: 0; }
+.organ-link-item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--surface);
+}
+.organ-link-item:last-child { border-bottom: none; }
+.organ-side { width: 48%; display: flex; align-items: center; gap: 12px; }
+.organ-side.right { justify-content: flex-end; text-align: right; }
+.organ-icon {
+  font-size: 22px; width: 40px; height: 40px;
+  border-radius: 50%; background: var(--surface);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.organ-label { font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 600; color: var(--dark); }
+.organ-arrow { width: 4%; text-align: center; font-size: 18px; color: var(--accent); flex-shrink: 0; }
+.muscle-label { font-size: 14px; color: var(--muted); font-weight: 500; }
+.muscle-result { font-size: 13px; color: var(--accent); font-weight: 500; margin-top: 2px; }
+.cause-headline {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.cause-sub { font-size: 15px; color: var(--muted); line-height: 1.9; margin-bottom: 32px; }
+.cause-box { background: var(--dark); border-radius: 16px; padding: 32px; color: var(--white); }
+.cause-box-title { font-size: 12px; letter-spacing: .1em; color: var(--gold-light); margin-bottom: 14px; text-transform: uppercase; }
+.cause-quote {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.cause-quote-sub { font-size: 13px; color: rgba(253,250,247,.5); line-height: 1.8; }
+
+/* ─── 창시자 섹션 ─── */
+#founder { background: var(--white); }
+.founder-inner {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 72px;
+  align-items: start;
+}
+.founder-photo-wrap {
+  position: relative;
+}
+.founder-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--surface);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.founder-photo-placeholder {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.7;
+  padding: 24px;
+}
+.founder-badge {
+  position: absolute;
+  bottom: -16px; left: 24px;
+  background: var(--forest);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 20px;
+}
+.founder-badge-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.founder-badge-title { font-size: 12px; color: rgba(255,255,255,.65); }
+.founder-content { padding-top: 8px; }
+.founder-headline {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+.founder-story { font-size: 15px; color: var(--muted); line-height: 1.95; margin-bottom: 32px; }
+.founder-credentials { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.founder-cred {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--dark);
+}
+.founder-cred-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.founder-quote {
+  background: var(--surface);
+  border-left: 3px solid var(--gold);
+  padding: 20px 24px;
+  border-radius: 0 12px 12px 0;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--dark);
+}
+
+/* ─── 프로그램 ─── */
+#program { background: var(--cream); }
+.program-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.program-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 28px 24px;
+  border: 1px solid transparent;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.program-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--surface);
+}
+.program-card.featured::before { background: var(--forest); }
+.program-card.featured { border-color: rgba(42,61,46,.12); box-shadow: 0 4px 24px rgba(42,61,46,.08); }
+.program-step-badge { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: block; }
+.program-card.featured .program-step-badge { color: var(--forest); }
+.program-name { font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.program-count { font-size: 12px; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+.program-desc { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.program-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.program-tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--surface); color: var(--dark); }
+.program-step-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+.program-step-num.featured { background: var(--forest); color: var(--white); border-color: var(--forest); }
+
+/* ─── 비포애프터 ─── */
+#proof { background: var(--white); }
+.story-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.story-card { background: var(--surface); border-radius: 16px; padding: 28px; }
+.story-week { display: inline-block; background: var(--forest); color: white; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; }
+.story-quote { font-family: 'Noto Serif KR', serif; font-size: 15px; line-height: 1.75; margin-bottom: 14px; color: var(--dark); }
+.story-before { font-size: 12px; color: var(--muted); padding-top: 14px; border-top: 1px solid rgba(0,0,0,.08); }
+.story-profile { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.story-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--forest); color: white; display: grid; place-items: center; font-size: 12px; }
+.story-name { font-size: 13px; color: var(--muted); }
+
+/* ─── 퀴즈 → 카카오 진입 ─── */
+#quiz-cta { background: var(--cream); }
+.quiz-cta-inner {
+  background: var(--dark);
+  border-radius: 24px;
+  padding: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.quiz-cta-inner::before {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,151,62,.1);
+}
+.quiz-cta-title { font-family: 'Noto Serif KR', serif; font-size: clamp(22px, 3vw, 34px); font-weight: 700; color: var(--white); line-height: 1.4; margin-bottom: 12px; }
+.quiz-cta-sub { font-size: 14px; color: rgba(253,250,247,.55); line-height: 1.9; margin-bottom: 8px; }
+/* 퀴즈 → 카카오 유도 안내 */
+.quiz-cta-guide {
+  font-size: 13px;
+  color: var(--gold-light);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.quiz-preview {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  padding: 28px;
+}
+.quiz-preview-q { font-size: 14px; color: rgba(253,250,247,.7); margin-bottom: 16px; line-height: 1.6; }
+.quiz-preview-opts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-preview-opt {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: rgba(253,250,247,.6);
+}
+.quiz-preview-opt:first-child {
+  background: rgba(42,61,46,.5);
+  border-color: rgba(61,94,66,.6);
+  color: rgba(253,250,247,.9);
+}
+.quiz-preview-note {
+  font-size: 12px;
+  color: rgba(253,250,247,.35);
+  margin-top: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ─── 메인 CTA 섹션 (설명서) ─── */
+#book-cta { background: var(--cream); }
+.book-cta-inner {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 64px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 60px;
+  align-items: center;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.book-title { font-family: 'Noto Serif KR', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; line-height: 1.4; margin-bottom: 16px; }
+.book-sub { font-size: 15px; color: var(--muted); line-height: 1.9; margin-bottom: 28px; }
+.book-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.book-item { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.book-item-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--forest); color: white; font-size: 10px; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+.book-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+.book-mockup {
+  background: var(--forest);
+  border-radius: 16px;
+  padding: 36px 28px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.book-mockup::before { content: ''; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(184,151,62,.15); }
+.book-mockup-label { font-size: 11px; letter-spacing: .12em; color: var(--gold-light); margin-bottom: 12px; }
+.book-mockup-title { font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700; line-height: 1.4; margin-bottom: 24px; }
+.book-toc { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+.book-toc-item { display: flex; gap: 10px; font-size: 13px; color: rgba(253,250,247,.7); padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.book-toc-num { font-family: 'Noto Serif KR', serif; color: var(--gold-light); font-weight: 600; font-size: 12px; flex-shrink: 0; }
+.book-free-badge { background: var(--gold); color: white; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+
+/* ─── FAQ ─── */
+#faq { background: var(--white); }
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 1px solid var(--surface); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; cursor: pointer; gap: 20px; }
+.faq-q-text { font-size: 16px; font-weight: 500; }
+.faq-icon { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--surface); display: grid; place-items: center; font-size: 16px; color: var(--muted); flex-shrink: 0; transition: all .2s; }
+.faq-item.open .faq-icon { background: var(--forest); color: white; border-color: var(--forest); transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease; }
+.faq-item.open .faq-a { max-height: 240px; padding-bottom: 24px; }
+.faq-a-text { font-size: 14px; color: var(--muted); line-height: 1.9; }
+
+/* ─── FINAL ─── */
+#final { background: var(--dark); text-align: center; padding: 120px 0; }
+.final-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+.final-title span { color: var(--gold-light); }
+.final-sub { font-size: 16px; color: rgba(253,250,247,.5); line-height: 1.9; margin-bottom: 48px; }
+.final-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .organ-link-grid, .quiz-cta-inner, .book-cta-inner, .founder-inner { grid-template-columns: 1fr; }
+  .quiz-cta-inner { padding: 36px 28px; }
+  .book-cta-inner { padding: 36px 28px; }
+  .section { padding: 70px 0; }
+  .pain-question { padding: 32px 24px; }
+  nav { padding: 12px 0; }
+  .impact-list { grid-template-columns: 1fr 1fr; }
+  .founder-photo { aspect-ratio: 4/3; }
+  .founder-badge { position: static; margin-top: 12px; display: inline-block; }
+}
+@media (max-width: 480px) {
+  .impact-list { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="#">장기 운동 <span>연구소</span></a>
+    <a class="nav-cta" href="janggi-quiz.html">내 장기 타입 알아보기 →</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-deco"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-badge">장기 운동 연구소 · organtraininglab</div>
+    <h1 class="hero-title">
+      스트레칭, 식단 관리,<br>
+      필라테스까지 다 하는데<br>
+      <em>왜 내 몸은 아직 그대로죠?</em>
+    </h1>
+    <p class="hero-sub">
+      아무리 열심히 해도, 속이 망가져 있으면 소용없어요.<br>
+      근육 운동은 충분히 했어요.<br>
+      이제는 <strong style="color:rgba(253,250,247,.9)">장기를 운동할 차례입니다.</strong>
+    </p>
+    <div class="hero-btns">
+      <a class="btn btn-kakao" href="janggi-quiz.html">나는 어떤 장기가 약할까? →</a>
+      <a class="btn btn-ghost" href="#" onclick="openKakao(event)">💬 장기운동 설명서 바로받기</a>
+    </div>
+    <div class="hero-proof">
+      <div class="hero-proof-item">
+        <div class="hero-proof-num">10년+</div>
+        <div class="hero-proof-label">장기-근육 연결 연구</div>
+      </div>
+      <div class="hero-proof-item">
+        <div class="hero-proof-num">2주</div>
+        <div class="hero-proof-label">첫 변화 체감 시점</div>
+      </div>
+      <div class="hero-proof-item">
+        <div class="hero-proof-num">5가지</div>
+        <div class="hero-proof-label">장기 타입 체계</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 공감 ─── -->
+<section id="pain" class="section">
+  <div class="wrap">
+    <div class="pain-intro">
+      <span class="section-eyebrow">혹시 이런 고민 하시나요</span>
+      <h2 class="section-title">이미 이것들 다 하고 계시죠?</h2>
+      <p class="section-sub" style="margin:0 auto;text-align:center;">열심히 하고 있어요. 돈도 쓰고, 시간도 쓰고.<br>그런데 근육 자극도 안 오고, 체형도 틀어지고, 컨디션도 그대로예요.</p>
+    </div>
+    <div class="care-list">
+      <div class="care-item"><div class="care-emoji">🧘</div><div class="care-name">PT · 필라테스</div><div class="care-cost">월 15~30만원</div></div>
+      <div class="care-item"><div class="care-emoji">🤸</div><div class="care-name">스트레칭 · 교정</div><div class="care-cost">월 10~20만원</div></div>
+      <div class="care-item"><div class="care-emoji">💆</div><div class="care-name">마사지 · 관리샵</div><div class="care-cost">월 10~20만원</div></div>
+      <div class="care-item"><div class="care-emoji">💊</div><div class="care-name">영양제</div><div class="care-cost">월 5~15만원</div></div>
+      <div class="care-item"><div class="care-emoji">🥗</div><div class="care-name">식단 관리</div><div class="care-cost">월 10~20만원</div></div>
+    </div>
+    <div class="pain-question">
+      <p class="pain-question-text">모두 하는데,<br>근육 자극도 안 와. 체형도 틀어져.<br>컨디션은 항상 안 좋아. 나는 왜 이렇지?</p>
+      <p class="pain-question-sub">방법이 잘못된 게 아니에요. 순서가 잘못된 거예요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 임팩트 ─── -->
+<section id="impact">
+  <div class="wrap impact-inner">
+    <p class="impact-pre">장기 운동 연구소가 밝혀낸 것</p>
+    <h2 class="impact-title">장기가 약하면<br><em>운동, 교정, 다이어트 모두 안 돼요</em></h2>
+    <p class="impact-sub">장기가 근육 상태를 결정합니다</p>
+    <div class="impact-list">
+      <div class="impact-item">
+        <div class="impact-organ">신장</div>
+        <div class="impact-cause">신장이 약하면<br>종아리가 휘어요</div>
+        <div class="impact-effect">수분·노폐물 조절이 안 되면<br>하체 근육이 변형됩니다</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-organ">간</div>
+        <div class="impact-cause">간이 약하면<br>엉덩이가 처져요</div>
+        <div class="impact-effect">에너지 대사가 무너지면<br>둔근이 활성화되지 않아요</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-organ">위장</div>
+        <div class="impact-cause">위가 약하면<br>코어가 무너져요</div>
+        <div class="impact-effect">위장과 복근은 직접 연결됩니다<br>속이 약하면 자세가 무너져요</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-organ">비장</div>
+        <div class="impact-cause">비장이 약하면<br>살이 빠지지 않아요</div>
+        <div class="impact-effect">먹은 것이 에너지가 아닌<br>지방으로 쌓이기 때문이에요</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 원인 ─── -->
+<section id="cause" class="section">
+  <div class="wrap">
+    <div class="organ-link-grid">
+      <div>
+        <span class="section-eyebrow">왜 효과가 없었냐면</span>
+        <h2 class="cause-headline">기존의 방식은<br>원인인 장기는 보지 않고<br>근육만 다뤘어요</h2>
+        <p class="cause-sub">PT도, 교정도, 다이어트도 실패한 이유입니다.<br>장기와 연결된 근육이 고장난 채로는<br>아무리 자극해도 결과가 나오지 않아요.</p>
+        <div class="cause-box">
+          <div class="cause-box-title">한의학과 기능의학이 밝혀낸 장기-근육 연결</div>
+          <p class="cause-quote">"장기의 힘이<br>근육을 통해 드러난다"</p>
+          <p class="cause-quote-sub">경락 이론 기반 · 근육 반응 검사 실증 · 10년 임상 적용</p>
+        </div>
+      </div>
+      <div>
+        <div class="organ-link-list">
+          <div class="organ-link-item">
+            <div class="organ-side"><div class="organ-icon">🟤</div><div class="organ-label">간</div></div>
+            <div class="organ-arrow">→</div>
+            <div class="organ-side right"><div><div class="muscle-label">둔근 · 대퇴근</div><div class="muscle-result">약하면 엉덩이가 처짐</div></div></div>
+          </div>
+          <div class="organ-link-item">
+            <div class="organ-side"><div class="organ-icon">🔵</div><div class="organ-label">신장</div></div>
+            <div class="organ-arrow">→</div>
+            <div class="organ-side right"><div><div class="muscle-label">하퇴근 · 종아리</div><div class="muscle-result">약하면 종아리가 휨</div></div></div>
+          </div>
+          <div class="organ-link-item">
+            <div class="organ-side"><div class="organ-icon">🟡</div><div class="organ-label">위 · 비장</div></div>
+            <div class="organ-arrow">→</div>
+            <div class="organ-side right"><div><div class="muscle-label">복근 · 코어</div><div class="muscle-result">약하면 자세가 무너짐</div></div></div>
+          </div>
+          <div class="organ-link-item">
+            <div class="organ-side"><div class="organ-icon">🩶</div><div class="organ-label">폐</div></div>
+            <div class="organ-arrow">→</div>
+            <div class="organ-side right"><div><div class="muscle-label">광배근 · 어깨</div><div class="muscle-result">약하면 어깨가 말림</div></div></div>
+          </div>
+          <div class="organ-link-item">
+            <div class="organ-side"><div class="organ-icon">🔴</div><div class="organ-label">심장</div></div>
+            <div class="organ-arrow">→</div>
+            <div class="organ-side right"><div><div class="muscle-label">소흉근 · 승모근</div><div class="muscle-result">약하면 등이 굽음</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 창시자 ─── -->
+<section id="founder" class="section">
+  <div class="wrap">
+    <div class="founder-inner">
+      <div class="founder-photo-wrap">
+        <div class="founder-photo">
+          <div class="founder-photo-placeholder">
+            정대검 연구소장<br>사진 자리
+          </div>
+        </div>
+        <div class="founder-badge">
+          <div class="founder-badge-name">정대검</div>
+          <div class="founder-badge-title">장기 운동 연구소 소장</div>
+        </div>
+      </div>
+      <div class="founder-content">
+        <span class="section-eyebrow">왜 이 연구를 시작했냐면</span>
+        <h2 class="founder-headline">열심히 하는데<br>왜 안 되는지<br>설명해주는 사람이 없었어요</h2>
+        <p class="founder-story">
+          10년 넘게 현장에서 수백 명의 몸을 다뤄왔습니다. 운동도 열심히 하고, 교정도 꾸준히 받고, 식단도 철저히 지키는데 결과가 나오지 않는 분들이 있었어요. 근육 문제가 아니었습니다. 그 근육을 움직이는 장기가 먼저 망가져 있었던 거예요.<br><br>
+          기존의 어떤 방식도 이걸 설명하지 않았습니다. 그래서 직접 연구했습니다. 한의학의 경락 이론과 기능의학, 현장 임상을 10년 동안 연결하면서 장기-근육 연결 체계를 만들었습니다.
+        </p>
+        <div class="founder-credentials">
+          <div class="founder-cred"><div class="founder-cred-dot"></div>장기-근육 연결 체계 독자 개발 · 10년 임상 적용</div>
+          <div class="founder-cred"><div class="founder-cred-dot"></div>한의학 경락 이론 × 기능의학 × 운동과학 통합</div>
+          <div class="founder-cred"><div class="founder-cred-dot"></div>의학도 PT도 아닌 제3의 카테고리 창시</div>
+        </div>
+        <div class="founder-quote">
+          "운동을 더 열심히 하라고 말하지 않습니다.<br>왜 안 됐는지를 먼저 설명합니다.<br>이유를 알면 방향이 달라져요."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 프로그램 ─── -->
+<section id="program" class="section">
+  <div class="wrap">
+    <span class="section-eyebrow">프로그램 안내</span>
+    <h2 class="section-title">내 상태에 맞게<br>선택하세요</h2>
+    <p class="section-sub">순서가 맞으면 결과가 달라져요. 장기가 살아난 다음, 근육을 다뤄야 합니다.</p>
+    <div class="program-cards">
+      <div class="program-card">
+        <div class="program-step-num">0</div>
+        <span class="program-step-badge">준비 단계</span>
+        <div class="program-name">장기 체크업</div>
+        <div class="program-count">1회</div>
+        <p class="program-desc">장기-근육 연결성 검사로 어느 장기가 약한지, 어디서부터 시작해야 하는지를 파악해요.</p>
+        <div class="program-tags"><span class="program-tag">1회 검사</span><span class="program-tag">우선순위 확인</span></div>
+      </div>
+      <div class="program-card featured">
+        <div class="program-step-num featured">1</div>
+        <span class="program-step-badge">1단계</span>
+        <div class="program-name">장기 리셋</div>
+        <div class="program-count">8회 (온라인)</div>
+        <p class="program-desc">장기 리셋 개념 이해, 해야 할 것·하지 말아야 할 것, 음식과 장기·근육 연결을 배워요. 기수제 운영.</p>
+        <div class="program-tags"><span class="program-tag">온라인 과정</span><span class="program-tag">심층 PDF</span><span class="program-tag">1:1 피드백</span></div>
+      </div>
+      <div class="program-card featured">
+        <div class="program-step-num featured">2</div>
+        <span class="program-step-badge">2단계</span>
+        <div class="program-name">장기 운동</div>
+        <div class="program-count">8회 · 16회 · 24회</div>
+        <p class="program-desc">약한 장기와 연결된 관절·근육을 함께 강화하는 맞춤 운동. 장기별 운동 및 스트레칭 + 유산소 진행.</p>
+        <div class="program-tags"><span class="program-tag">오프라인</span><span class="program-tag">장기별 맞춤</span><span class="program-tag">유산소 포함</span></div>
+      </div>
+      <div class="program-card">
+        <div class="program-step-num">3</div>
+        <span class="program-step-badge">3단계</span>
+        <div class="program-name">체형 완성</div>
+        <div class="program-count">협의 후 결정</div>
+        <p class="program-desc">장기가 살아난 다음 진행하는 체형 교정 및 체중 관리. 속이 준비된 상태에서 하면 효과가 완전히 달라요.</p>
+        <div class="program-tags"><span class="program-tag">체형 교정</span><span class="program-tag">체중 관리</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 비포애프터 ─── -->
+<section id="proof" class="section">
+  <div class="wrap">
+    <span class="section-eyebrow">실제 변화</span>
+    <h2 class="section-title">이렇게 달라졌어요</h2>
+    <div class="story-cards">
+      <div class="story-card">
+        <span class="story-week">2주차</span>
+        <p class="story-quote">"PT 1년 했는데 엉덩이가 하나도 안 올라갔어요. 간 체크하고 나서 2주 만에 둔근 자극이 처음으로 왔어요."</p>
+        <p class="story-before">이전: PT 12개월, 체형 교정 6개월, 효과 없음</p>
+        <div class="story-profile"><div class="story-avatar">김</div><span class="story-name">김○○, 34세 · 간 타입</span></div>
+      </div>
+      <div class="story-card">
+        <span class="story-week">4주차</span>
+        <p class="story-quote">"필라테스 하면서 코어 자극이 왜 안 오는지 모르겠었어요. 위가 약한 게 이유였더라고요. 지금은 달라요."</p>
+        <p class="story-before">이전: 필라테스 8개월, 코어 운동 병행, 자극 없음</p>
+        <div class="story-profile"><div class="story-avatar">이</div><span class="story-name">이○○, 37세 · 위 타입</span></div>
+      </div>
+      <div class="story-card">
+        <span class="story-week">8주차</span>
+        <p class="story-quote">"하체 교정을 몇 년 받아도 종아리가 그대로였어요. 신장 운동하고 나서 처음으로 다리 선이 달라졌어요."</p>
+        <p class="story-before">이전: 체형 교정 2년, 하체 집중 PT, 변화 없음</p>
+        <div class="story-profile"><div class="story-avatar">박</div><span class="story-name">박○○, 39세 · 신장 타입</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 퀴즈 → 카카오 진입 ─── -->
+<section id="quiz-cta" class="section-sm">
+  <div class="wrap">
+    <div class="quiz-cta-inner">
+      <div>
+        <h2 class="quiz-cta-title">나는 어떤<br>장기 타입일까요?</h2>
+        <p class="quiz-cta-sub">8가지 질문으로 2분 안에<br>약한 장기 TOP 3를 알 수 있어요.</p>
+        <p class="quiz-cta-guide">진단 결과 페이지에서 내 타입 맞춤<br>설명서를 바로 받아볼 수 있어요.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <a class="btn btn-kakao" href="janggi-quiz.html">나는 어떤 장기가 약할까? →</a>
+          <a class="btn btn-ghost" href="#" onclick="openKakao(event)" style="font-size:13px;padding:12px 20px;">💬 장기운동 설명서 바로받기</a>
+        </div>
+      </div>
+      <div class="quiz-preview">
+        <p class="quiz-preview-q">Q. 아침에 일어날 때 어떤 느낌인가요?</p>
+        <div class="quiz-preview-opts">
+          <div class="quiz-preview-opt">😪 몸이 무겁고 피곤해요 ← 간 타입 신호</div>
+          <div class="quiz-preview-opt">😣 허리·종아리가 뻐근해요</div>
+          <div class="quiz-preview-opt">😰 속이 더부룩하고 무거워요</div>
+          <div class="quiz-preview-opt">☀️ 개운하게 일어나요</div>
+        </div>
+        <p class="quiz-preview-note">전체 진단은 카카오 채널에서 진행돼요</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FAQ ─── -->
+<section id="faq" class="section">
+  <div class="wrap" style="max-width:720px">
+    <span class="section-eyebrow">자주 묻는 질문</span>
+    <h2 class="section-title">궁금한 점이 있으신가요</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">한의원이나 병원이랑 어떻게 다른가요?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">한의원은 진단 후 한약·침 치료를 해요. 장기 운동 연구소는 장기 상태를 파악한 다음, 음식과 운동·스트레칭으로 장기와 근육을 함께 강화하는 방식이에요. 치료가 아닌 근본 관리에 가까워요.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">장기를 운동시킬 수 있나요?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">네. 장기 리셋 과정과 장기별 맞춤 음식, 그리고 해당 장기와 연결된 근육 운동을 통해 장기를 튼튼하게 만들 수 있어요. 근육을 운동시키듯, 장기도 올바른 방식으로 자극하면 기능이 살아납니다. 장기가 살아나면 연결된 근육이 반응하기 시작하고, 체형과 컨디션이 함께 달라져요.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">기존에 하던 PT나 필라테스를 그만둬야 하나요?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">아니에요. 기존 운동을 계속 하셔도 돼요. 장기 운동은 대체가 아니라 기반이에요. 오히려 속이 살아나면 기존에 하던 PT와 필라테스 효과가 훨씬 잘 나타나요.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">얼마나 다녀야 하나요?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">기본 프로그램은 8주예요. 보통 2~4주 안에 컨디션 변화를 느끼기 시작하고, 8주 완료 후 체형 변화를 확인할 수 있어요. 이후는 월 1회 유지 관리로 이어가시는 분들이 많아요.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">어떤 분들한테 맞는 프로그램인가요?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">운동해도 체형이 안 바뀌는 분, 아무리 교정을 받아도 자세가 돌아오는 분, 근육 자극이 잘 안 오는 분, 다이어트를 반복해도 효과 없는 분들에게 특히 잘 맞아요. 겉 관리를 이미 충분히 해보신 분들이에요.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ─── -->
+<section id="final">
+  <div class="wrap">
+    <h2 class="final-title">
+      근육 운동은 충분히 했어요.<br>
+      <span>이제는 장기를 운동할 차례입니다.</span>
+    </h2>
+    <p class="final-sub">내 장기 타입부터 알아보세요.<br>2분이면 왜 안 됐는지 이유가 보입니다.</p>
+    <div class="final-btns">
+      <a class="btn btn-kakao" href="janggi-quiz.html">나는 어떤 장기가 약할까? →</a>
+      <a class="btn btn-ghost" href="#" onclick="openKakao(event)">💬 장기운동 설명서 바로받기</a>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+function openKakao(e) {
+  e.preventDefault();
+  var ua = navigator.userAgent.toLowerCase();
+  var isAndroid = /android/.test(ua);
+  var isIOS = /iphone|ipad|ipod/.test(ua);
+  var webUrl = 'http://pf.kakao.com/_uqexhX/chat';
+  if (isAndroid) {
+    var intentUrl = 'intent://plusfriend/home/_uqexhX#Intent;scheme=kakaotalk;package=com.kakao.talk;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+    window.location.href = intentUrl;
+  } else if (isIOS) {
+    var appUrl = 'kakaotalk://plusfriend/home/_uqexhX';
+    setTimeout(function() { window.location.href = webUrl; }, 1500);
+    window.location.href = appUrl;
+  } else {
+    window.open(webUrl, '_blank');
+  }
+}
+</script>
+</body>
+</html>
